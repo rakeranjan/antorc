@@ -1,0 +1,52 @@
+default_model_id: mdl_local_gemma4
+
+models:
+  - id: mdl_local_gemma4
+    name: Local Gemma 4 (Ollama)
+    provider: openai_compatible
+    model_name: gemma4:latest
+    base_url: http://localhost:11434/v1
+    api_key_ref: ""
+    capabilities:
+      supports_tool_calling: true
+      supports_structured_output: true
+      supports_system_message: true
+      max_context_window: 131072
+    pricing_per_1m:
+      input: 0.0
+      output: 0.0
+    status: ACTIVE
+
+  - id: mdl_local_llama
+    name: Local Llama 3.1 (Ollama)
+    provider: openai_compatible
+    model_name: llama3.1:8b
+    base_url: http://localhost:11434/v1
+    api_key_ref: ""
+    capabilities:
+      supports_tool_calling: true
+      supports_structured_output: true
+      supports_system_message: true
+      max_context_window: 32768
+    pricing_per_1m:
+      input: 0.0
+      output: 0.0
+    fallback_model_id: mdl_local_gemma4
+    status: ACTIVE
+
+  # Example cloud / gateway provider (uncomment and set env var to use):
+  # - id: mdl_openai_gpt4o_mini
+  #   name: GPT-4o Mini
+  #   provider: openai_compatible
+  #   model_name: gpt-4o-mini
+  #   base_url: https://api.openai.com/v1
+  #   api_key_ref: env:OPENAI_API_KEY
+  #   capabilities:
+  #     supports_tool_calling: true
+  #     supports_structured_output: true
+  #     supports_system_message: true
+  #     max_context_window: 128000
+  #   pricing_per_1m:
+  #     input: 0.15
+  #     output: 0.60
+  #   status: ACTIVE

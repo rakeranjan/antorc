@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AntOrc — Documents &amp; Progress</title>
+  <link rel="icon" type="image/jpeg" href="/antorc-logo.jpg" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand" title="AntOrc — Specialized Ants collaborating around a shared living artifact">
+        <img src="/antorc-logo.jpg" alt="AntOrc logo" class="brand-logo" />
+        <span class="brand-name">AntOrc</span>
+      </div>
+      <nav class="top-nav" aria-label="Primary views">
+        <a href="/" class="nav-link">Canvas</a>
+        <a href="/docs" class="nav-link active">Docs</a>
+        <a href="/agents" class="nav-link">Agents</a>
+      </nav>
+      <input id="docs-search" class="text-input" style="max-width:300px;margin-bottom:0;" placeholder="Filter by doc title, goal, section, or agent..." />
+      <select id="docs-filter" class="select-input select-sm" aria-label="Filter documents">
+        <option value="ALL">All Docs</option>
+        <option value="WORKING">Agents Working Now</option>
+        <option value="ATTENTION">Needs Attention</option>
+        <option value="IN_PROGRESS">In Progress</option>
+        <option value="COMPLETED">All Sections Finalized</option>
+      </select>
+    </div>
+    <div class="topbar-actions">
+      <div id="live-activity-pill" class="activity-pill idle" title="Live agent execution status">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span id="live-activity-text">Agents idle</span>
+      </div>
+      <span id="sse-badge" class="sse-pill offline">
+        <span class="sse-dot"></span>
+        <span id="sse-label">Connecting</span>
+      </span>
+      <button id="btn-new-doc" class="btn btn-primary">+ New Doc</button>
+      <button id="btn-refresh" class="btn btn-secondary">Refresh</button>
+    </div>
+  </header>
+
+  <main class="docs-workspace">
+    <div class="docs-inner">
+      <div id="docs-banner" class="race-banner hidden" style="max-width:none;margin-bottom:14px;"></div>
+
+      <!-- KPI Summary Strip -->
+      <section id="docs-kpis" class="kpi-grid"></section>
+
+      <!-- Live Working Agents Panel (shown whenever agents are running) -->
+      <section id="live-runs-panel" class="live-runs-panel hidden">
+        <div class="section-header" style="margin-bottom:8px;">
+          <h2>Agents Actively Working Now</h2>
+          <span id="live-runs-count" class="pill pill-WORKING">0 working</span>
+        </div>
+        <div id="live-runs-list" class="live-runs-grid"></div>
+      </section>
+
+      <div class="section-header" style="margin:6px 0 12px 0;">
+        <h2>All Documents, Progress &amp; Assigned Agents</h2>
+        <span id="docs-count" class="pill pill-muted">0 docs</span>
+      </div>
+
+      <div id="docs-list" class="docs-grid"></div>
+    </div>
+  </main>
+
+  <!-- Modal: Create Document -->
+  <div id="modal-new-doc" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>New Document / Project</h3>
+        <button class="btn-link modal-close" data-close="modal-new-doc">Close</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Title</label>
+        <input id="nd-title" class="text-input" placeholder="Payment Ledger Migration Plan" />
+        <label class="field-label">Goal</label>
+        <textarea id="nd-goal" class="textarea-input" rows="2" placeholder="Zero-downtime Postgres schema migration with strict idempotency."></textarea>
+        <label class="field-label">Token Budget Total</label>
+        <input id="nd-budget" type="number" class="text-input" value="200000" />
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary modal-close" data-close="modal-new-doc">Cancel</button>
+        <button id="nd-save" class="btn btn-primary">Create Document</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/markdown.js"></script>
+  <script src="/docs.js"></script>
+</body>
+</html>

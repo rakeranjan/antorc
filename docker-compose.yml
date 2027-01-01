@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: antorc-postgres
+    environment:
+      POSTGRES_USER: antorc
+      POSTGRES_PASSWORD: antorc
+      POSTGRES_DB: antorc
+    ports:
+      - "5431:5432"
+    volumes:
+      - antorc_pgdata:/var/lib/postgresql/data
+      - ./migrations/001_initial_schema.sql:/docker-entrypoint-initdb.d/001_initial_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U antorc -d antorc"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  antorc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: antorc-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://antorc:antorc@postgres:5432/antorc?sslmode=disable
+      PORT_ADDR: :8080
+      ANTORC_OLLAMA_BASE_URL: http://host.docker.internal:11434/v1
+      ANTORC_DUCKDB_DIR: /data
+      # Optional default DB filename/path if /data contains multiple .duckdb files:
+      # ANTORC_DUCKDB_PATH: /data/analytics.duckdb
+      # Optional comma-separated website allowlist for fetch_web_page (empty = any public http/https website):
+      # ANTORC_WEB_ALLOWED_DOMAINS: duckdb.org,pkg.go.dev,docs.python.org
+    ports:
+      - "8090:8080"
+    volumes:
+      - ./configs:/app/configs
+      - ./data:/data:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  antorc_pgdata:
