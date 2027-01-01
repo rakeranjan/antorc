@@ -3,3 +3,9 @@
 *.out
 *.test
 .env
+data/*.duckdb
+data/*.db
+data/*.wal
+data/*.tmp
+data/*.log
+docs/screenshots/

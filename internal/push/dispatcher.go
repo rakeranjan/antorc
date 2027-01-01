@@ -16,14 +16,14 @@ import (
 
 // WakeupPayload matches Section 3.6's signed outbound push envelope.
 type WakeupPayload struct {
-	Event       string        `json:"event"`
-	DeliveryID  string        `json:"delivery_id"`
-	DocID       string        `json:"doc_id"`
-	InstanceID  string        `json:"instance_id"`
-	ThreadID    string        `json:"thread_id"`
-	BlockID     string        `json:"block_id"`
-	ContextMode string        `json:"context_mode"`
-	Trigger     WakeupTrigger `json:"trigger"`
+	Event       string         `json:"event"`
+	DeliveryID  string         `json:"delivery_id"`
+	DocID       string         `json:"doc_id"`
+	InstanceID  string         `json:"instance_id"`
+	ThreadID    string         `json:"thread_id"`
+	BlockID     string         `json:"block_id"`
+	ContextMode string         `json:"context_mode"`
+	Trigger     WakeupTrigger  `json:"trigger"`
 	Payload     map[string]any `json:"payload"`
 }
 

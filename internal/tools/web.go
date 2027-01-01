@@ -29,14 +29,14 @@ const (
 )
 
 var (
-	scriptStyleRe   = regexp.MustCompile(`(?is)<(script|style|noscript|svg|head)\b[^>]*>.*?</(script|style|noscript|svg|head)>`)
-	titleTagRe      = regexp.MustCompile(`(?is)<title\b[^>]*>(.*?)</title>`)
-	blockCloseRe    = regexp.MustCompile(`(?i)</?(p|div|section|article|li|tr|br|h[1-6]|pre|blockquote)\b[^>]*>`)
-	anyTagRe        = regexp.MustCompile(`(?s)<[^>]+>`)
-	multiSpaceRe    = regexp.MustCompile(`[ \t]+`)
-	multiLineRe     = regexp.MustCompile(`\n{3,}`)
-	ddgLinkRe       = regexp.MustCompile(`(?is)<a\b[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>`)
-	ddgSnippetRe    = regexp.MustCompile(`(?is)class="[^"]*result__snippet[^"]*"[^>]*>(.*?)</(?:a|td|div|span)>`)
+	scriptStyleRe = regexp.MustCompile(`(?is)<(script|style|noscript|svg|head)\b[^>]*>.*?</(script|style|noscript|svg|head)>`)
+	titleTagRe    = regexp.MustCompile(`(?is)<title\b[^>]*>(.*?)</title>`)
+	blockCloseRe  = regexp.MustCompile(`(?i)</?(p|div|section|article|li|tr|br|h[1-6]|pre|blockquote)\b[^>]*>`)
+	anyTagRe      = regexp.MustCompile(`(?s)<[^>]+>`)
+	multiSpaceRe  = regexp.MustCompile(`[ \t]+`)
+	multiLineRe   = regexp.MustCompile(`\n{3,}`)
+	ddgLinkRe     = regexp.MustCompile(`(?is)<a\b[^>]*class="[^"]*result__a[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>`)
+	ddgSnippetRe  = regexp.MustCompile(`(?is)class="[^"]*result__snippet[^"]*"[^>]*>(.*?)</(?:a|td|div|span)>`)
 )
 
 // WebConfig configures SSRF-safe web fetching and optional domain allowlisting.

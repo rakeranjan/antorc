@@ -29,6 +29,10 @@ go.work.sum
 # env file
 .env
 
+# Local DuckDB / data artifacts (keep data/README.md)
+data/*
+!data/README.md
+
 # macOS Finder metadata
 .DS_Store
 

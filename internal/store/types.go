@@ -30,14 +30,14 @@ const (
 // AuthPrincipal represents the authenticated (doc_id, instance_id) context
 // derived strictly from api_token_hash.
 type AuthPrincipal struct {
-	InstanceID  string
-	AgentID     string
-	AgentName   string
-	DocID       string
-	Role        string
-	Permissions []string
-	Status      string
-	ReviewMode  string
+	InstanceID      string
+	AgentID         string
+	AgentName       string
+	DocID           string
+	Role            string
+	Permissions     []string
+	Status          string
+	ReviewMode      string
 	TokenCap        *int
 	TokensUsed      int
 	MaxStepsPerTurn int
@@ -110,14 +110,14 @@ type AgentCatalogItem struct {
 
 // InstanceView summarizes an onboarded agent_instance bound to a single doc_id.
 type InstanceView struct {
-	ID            string `json:"id"`
-	AgentID       string `json:"agent_id"`
-	AgentName     string `json:"agent_name"`
-	ModelConfigID string `json:"model_config_id"`
-	DocID         string `json:"doc_id"`
-	DocTitle      string `json:"doc_title,omitempty"`
-	Role          string `json:"role"`
-	ReviewMode    string `json:"review_mode"`
+	ID                string         `json:"id"`
+	AgentID           string         `json:"agent_id"`
+	AgentName         string         `json:"agent_name"`
+	ModelConfigID     string         `json:"model_config_id"`
+	DocID             string         `json:"doc_id"`
+	DocTitle          string         `json:"doc_title,omitempty"`
+	Role              string         `json:"role"`
+	ReviewMode        string         `json:"review_mode"`
 	TokenCap          *int           `json:"token_cap,omitempty"`
 	TokensUsed        int            `json:"tokens_used"`
 	MaxStepsPerTurn   int            `json:"max_steps_per_turn"`
@@ -423,11 +423,11 @@ type BlockHistoryStep struct {
 
 // BlockHistoryResult contains the ordered replay timeline for a single block.
 type BlockHistoryResult struct {
-	DocID   string             `json:"doc_id"`
-	DocTitle string            `json:"doc_title"`
-	BlockID string             `json:"block_id"`
-	Title   string             `json:"title"`
-	Steps   []BlockHistoryStep `json:"steps"`
+	DocID    string             `json:"doc_id"`
+	DocTitle string             `json:"doc_title"`
+	BlockID  string             `json:"block_id"`
+	Title    string             `json:"title"`
+	Steps    []BlockHistoryStep `json:"steps"`
 }
 
 // MemoryEntry represents one private working-memory key scoped strictly to an instance_id.
@@ -473,15 +473,15 @@ type InstanceChangeRecord struct {
 
 // ThinkingTraceRecord captures a THINKING audit event from an agent turn.
 type ThinkingTraceRecord struct {
-	EventID      int64     `json:"event_id"`
-	BlockID      string    `json:"block_id,omitempty"`
-	BlockTitle   string    `json:"block_title,omitempty"`
-	StoppedReason string   `json:"stopped_reason,omitempty"`
-	StepsUsed    int       `json:"steps_used,omitempty"`
-	FinalMessage string    `json:"final_message,omitempty"`
-	Reasoning    []string  `json:"reasoning,omitempty"`
-	TokensUsed   int       `json:"tokens_used"`
-	CreatedAt    time.Time `json:"created_at"`
+	EventID       int64     `json:"event_id"`
+	BlockID       string    `json:"block_id,omitempty"`
+	BlockTitle    string    `json:"block_title,omitempty"`
+	StoppedReason string    `json:"stopped_reason,omitempty"`
+	StepsUsed     int       `json:"steps_used,omitempty"`
+	FinalMessage  string    `json:"final_message,omitempty"`
+	Reasoning     []string  `json:"reasoning,omitempty"`
+	TokensUsed    int       `json:"tokens_used"`
+	CreatedAt     time.Time `json:"created_at"`
 }
 
 // InstanceActivityView combines an instance's doc binding with its changes,
